@@ -1,5 +1,5 @@
 # MLflow tracking server with the exact MLflow version from uv.lock.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 ENV MLFLOW_DISABLE_TELEMETRY=true \
     PIP_NO_CACHE_DIR=1
