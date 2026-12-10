@@ -5,7 +5,7 @@
 # Two stages: the builder resolves the exact versions from uv.lock, the runtime image only gets the
 # finished virtual environment (no uv, no compilers, no source tree) and runs as a non-root user.
 
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -20,7 +20,7 @@ COPY src ./src
 RUN uv sync --locked --no-default-groups --group api --no-editable
 
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 LABEL org.opencontainers.image.source="https://github.com/Maik-Huebner/intrusion-detection-mlops" \
       org.opencontainers.image.description="Intrusion detection scoring API" \
       org.opencontainers.image.licenses="MIT"
